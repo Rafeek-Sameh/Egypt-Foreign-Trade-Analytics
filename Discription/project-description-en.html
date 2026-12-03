@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Project Description: Egypt Foreign Trade Analytics Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f4f5;--ink:#0d2b45;--tx:#22313f;--mu:#5d6c7a;--ln:#d5dce1;--ac:#0f7c84;--hero:#0d2b45;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1620;--ink:#e6eef5;--tx:#c9d5df;--mu:#8fa2b3;--ln:#25384a;--ac:#3fb7bf;--hero:#0a2236;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1620;--ink:#e6eef5;--tx:#c9d5df;--mu:#8fa2b3;--ln:#25384a;--ac:#3fb7bf;--hero:#0a2236;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.7 "IBM Plex Sans",Helvetica,Arial,sans-serif}
+.w{max-width:960px;margin:0 auto;padding:0 20px}
+.hero{background:var(--hero);color:#fff;padding:48px 0 40px}
+.hero h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.2;margin:0 0 10px;font-weight:700}
+.hero p{margin:0;max-width:640px;color:#c5d3df}
+.meta{display:flex;flex-wrap:wrap;margin-top:20px;font-size:.9rem}
+.meta span{padding:0 14px;border-inline-start:1px solid #46647c}
+.meta span:first-child{padding-inline-start:0;border:0}
+.bal{margin-top:30px;display:grid;gap:10px}
+.r{display:grid;grid-template-columns:84px 1fr;align-items:center;gap:12px}
+.bar{display:flex}
+.bar b{padding:6px 12px;line-height:1.4;font-size:.92rem;min-height:40px;display:flex;align-items:center}
+.im{background:#9db9d0;color:#06202f}.ex{background:#2fb3bb;color:#04252a}
+.gp{background:repeating-linear-gradient(135deg,#c2493b 0 7px,#a73a2e 7px 14px);color:#fff}
+.fig{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));border-bottom:1px solid var(--ln);margin-top:8px}
+.fig div{padding:18px 16px;border-inline-start:1px solid var(--ln)}
+.fig div:first-child{padding-inline-start:0;border:0}
+.fig b{display:block;font-size:1.7rem;color:var(--ink);line-height:1.3}
+.fig span{color:var(--mu);font-size:.88rem;display:block;line-height:1.5}
+h2{font-size:1.3rem;color:var(--ink);margin:46px 0 18px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.cols>div{padding:0 20px;border-inline-start:1px solid var(--ln)}
+.cols>div:first-child{padding-inline-start:0;border:0}
+h3{font-size:1.05rem;color:var(--ac);margin:0;line-height:1.5}
+.sub{color:var(--mu);font-size:.85rem;margin:0 0 8px}
+ul{padding-inline-start:18px;margin:0}li{margin:6px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px 36px}
+.two>div{border-top:1px solid var(--ln);padding-top:12px}
+.two strong{color:var(--ink);display:block}
+ol{margin:0;padding:0;list-style:none;counter-reset:n}
+ol li{counter-increment:n;display:flex;gap:14px;padding:12px 0;margin:0;border-bottom:1px solid var(--ln)}
+ol li:before{content:counter(n);color:var(--ac);font-weight:700;font-size:1.3rem;min-width:24px;line-height:1.5}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:12px 24px;margin:0}
+dt{color:var(--ink);font-weight:700}dd{margin:0}
+.st{margin:22px 0 0;color:var(--mu);font-size:.92rem}
+footer{height:40px}
+@media(max-width:600px){.r{grid-template-columns:1fr;gap:2px}.cols>div{padding:14px 0 0;margin-top:14px;border:0;border-top:1px solid var(--ln)}.cols>div:first-child{border-top:0;margin-top:0;padding-top:0}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}}
+@media print{.hero,.gp,.im,.ex{-webkit-print-color-adjust:exact;print-color-adjust:exact}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="w">
+<h1>Egypt Foreign Trade Analytics Dashboard</h1>
+<p>Egypt exports raw materials and imports the finished product. The dashboard measures that gap and turns it into decisions: what to make locally, where to export, and how much we save.</p>
+<div class="meta"><span>DEPI graduation project</span><span>500,000 trade transactions</span><span>18 partner countries</span><span>55 products</span><span>2021–2025</span></div>
+<div class="bal">
+<div class="r"><span>Imports</span><div class="bar"><b class="im" style="width:100%">$46.85 billion</b></div></div>
+<div class="r"><span>Exports</span><div class="bar"><b class="ex" style="width:56.9%">$26.68 billion</b><b class="gp" style="width:43.1%">Deficit $20.18 billion</b></div></div>
+</div>
+</div></header>
+
+<main class="w">
+<div class="fig">
+<div><b>56.9%</b><span>Export coverage of imports (50.8% in 2021 to 58.0% in 2025)</span></div>
+<div><b>$4.76 billion</b><span>Targeted savings</span></div>
+<div><b>$5.70 billion</b><span>Required investment, payback in 1.2 years</span></div>
+<div><b>37,298</b><span>New jobs across 155 factories</span></div>
+<div><b>27 of 55</b><span>Products with an export advantage</span></div>
+</div>
+
+<h2>The questions the project answers</h2>
+<div class="cols">
+<div><h3>What do we import and export, and for how much?</h3><p class="sub">Trade volume and its direction over the years</p>
+<ul><li>A deficit every year from 2021 to 2025, but exports grow 9.6% a year against 6.0% for imports.</li><li>Four products make up 70% of imports: cars, drugs, auto spare parts and smartphones.</li><li>Biggest exports: fertilizers, citrus, ready-made garments and polyethylene.</li></ul></div>
+<div><h3>Who do we trade with, and where do we ship from?</h3><p class="sub">Partner countries and ports</p>
+<ul><li>We import from China (28.1%), then Germany (14.0%) and South Korea (8.3%).</li><li>We export to Saudi Arabia (15.2%) and the UAE, together 27.5%.</li><li>Alexandria and Ain Sokhna handle 68.7% of imports, and 96.7% arrive by sea.</li></ul></div>
+<div><h3>What can we manufacture instead of importing?</h3><p class="sub">Localization and export opportunities</p>
+<ul><li>Drugs, cars, auto parts and smartphones deliver 66% of targeted savings and pay back in under a year.</li><li>27 of 55 products have an export advantage: citrus, fertilizers, silica, cotton and marble.</li><li>The plan needs 155 factories and creates 37,298 jobs.</li></ul></div>
+</div>
+
+<h2>Problems and opportunities</h2>
+<div class="two">
+<div><strong>We import products whose raw materials we export</strong>We export aluminum ingots and import foil, export silica and marble and import ceramics and glass, export cotton and import garments. Localizing does not only cut imports. It also opens the door to exporting the finished product.</div>
+<div><strong>Markets import what we export but do not trade with us</strong>Products with a strong advantage but small exports, such as silica sand and marble, are untapped opportunities. We target the markets that buy them.</div>
+<div><strong>New jobs</strong>Localizing industry creates 37,298 jobs and helps reduce unemployment. Cars, spare parts and drugs alone provide 50% of them.</div>
+<div><strong>Countries we already export to</strong>Saudi Arabia, the UAE, Kenya and Nigeria are proven surplus markets, and Italy, Turkey and the UK are among the biggest destinations. We keep our focus on them at all times.</div>
+</div>
+
+<h2>Savings and export rebate</h2>
+<div class="two">
+<div><strong>Savings</strong>Money the state saves on imports: the millions of dollars we avoid spending by manufacturing locally. The target is $4,756 million, a target and not a realized result.</div>
+<div><strong>Export rebate</strong>Money the state pays to exporters, estimated at about $2,598 million (an incentive of 5–12% of export value). It compensates shipping and transport fees, especially for distant or African markets, and part of the taxes and customs duties on imported production inputs that go into the exported product (the Drawback system).</div>
+</div>
+
+<h2>Recommendations</h2>
+<ol>
+<li>Start by localizing drugs, cars, auto spare parts and smartphones: 66% of the savings, with payback in under a year.</li>
+<li>Prefer the higher-return sectors: pharma, home electronics and food industries, with more than a dollar saved per dollar invested.</li>
+<li>Direct export support to citrus, fertilizers, silica, cotton and marble and to surplus markets, and target new markets.</li>
+<li>Diversify import sources away from China (28.1%) and make use of trade agreements.</li>
+</ol>
+
+<h2>Team and build</h2>
+<dl>
+<dt>Rafiq Sameh</dt><dd>Reviewed the DAX, wrote 13 SQL Server queries, built the SQL modeling and organized the GitHub environment.</dd>
+<dt>Basant Shawkat, Maria Joseph and Rana Ayman</dt><dd>DAX measures and modeling in Power BI.</dd>
+<dt>Antonio Nasr</dt><dd>A Python application linked to the project, took over the DAX formulas, fully re-laid-out and formatted the charts, and built the KPIs and the Tooltip and Drill through pages.</dd>
+<dt>Abdelrahman</dt><dd>Design, colors, visual identity and final touches.</dd>
+</dl>
+<p class="st">A star schema with a 500,000-row fact table and four dimensions, 99 DAX measures, and four analysis pages with Drill through and Tooltip pages. Tools: SQL Server, Power BI, DAX, Power Query, Python and GitHub.</p>
+</main>
+<footer></footer>
+</body>
+</html>

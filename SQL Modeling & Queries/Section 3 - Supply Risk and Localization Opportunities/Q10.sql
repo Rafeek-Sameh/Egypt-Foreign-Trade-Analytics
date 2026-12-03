@@ -12,7 +12,7 @@ GO
 WITH names AS (
     SELECT
         Trade_Agreement,
-        COUNT(*)                        AS Countries_Count,
+        COUNT(*) AS Countries_Count,
         STRING_AGG(Partner_Country, ', ') AS Countries
     FROM dbo.Dim_Countries
     GROUP BY Trade_Agreement
@@ -20,18 +20,27 @@ WITH names AS (
 trade AS (
     SELECT
         c.Trade_Agreement,
-        SUM(CASE WHEN f.Trade_Flow = 'Export' THEN f.Total_Value_USD ELSE 0 END) AS Exports,
-        SUM(CASE WHEN f.Trade_Flow = 'Import' THEN f.Total_Value_USD ELSE 0 END) AS Imports
+        SUM(CASE
+            WHEN f.Trade_Flow = 'Export'
+            THEN f.Total_Value_USD ELSE 0
+        END) AS Exports,
+        SUM(CASE
+            WHEN f.Trade_Flow = 'Import'
+            THEN f.Total_Value_USD ELSE 0
+        END) AS Imports
     FROM dbo.Fact_Trade_Transactions AS f
-    JOIN dbo.Dim_Countries AS c ON c.Country_ID = f.Country_ID
+    JOIN dbo.Dim_Countries AS c
+        ON c.Country_ID = f.Country_ID
     GROUP BY c.Trade_Agreement
 )
 SELECT
     n.Trade_Agreement,
     n.Countries_Count,
     n.Countries,
-    ROUND(t.Exports / 1000000.0, 2) AS Exports_M_USD,
-    ROUND(t.Imports / 1000000.0, 2) AS Imports_M_USD
+    FORMAT(ROUND(t.Exports, 0), 'N0', 'en-US') AS Exports_USD,
+    FORMAT(ROUND(t.Imports, 0), 'N0', 'en-US') AS Imports_USD
 FROM names AS n
-LEFT JOIN trade AS t ON t.Trade_Agreement = n.Trade_Agreement
-ORDER BY t.Exports + t.Imports DESC;
+LEFT JOIN trade AS t
+    ON t.Trade_Agreement = n.Trade_Agreement
+ORDER BY
+    t.Exports + t.Imports DESC;

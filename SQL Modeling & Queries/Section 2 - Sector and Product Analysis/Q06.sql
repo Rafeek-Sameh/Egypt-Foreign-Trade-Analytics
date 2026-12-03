@@ -7,9 +7,10 @@ GO
    --------------------------------------------------------------------- */
 SELECT TOP 2
     p.Sector,
-    ROUND(SUM(f.Total_Value_USD) / 1000000.0, 2) AS Import_Value_M_USD
+    FORMAT(ROUND(SUM(f.Total_Value_USD), 0), 'N0', 'en-US') AS Import_Value_USD
 FROM dbo.Fact_Trade_Transactions AS f
-JOIN dbo.Dim_Products AS p ON p.Product_ID = f.Product_ID
+JOIN dbo.Dim_Products AS p
+    ON p.Product_ID = f.Product_ID
 WHERE f.Trade_Flow = 'Import'
 GROUP BY p.Sector
-ORDER BY Import_Value_M_USD DESC;
+ORDER BY SUM(f.Total_Value_USD) DESC;
