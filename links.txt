@@ -2,7 +2,7 @@ Github
 https://github.com/Rafeek-Sameh/Egypt-Foreign-Trade-Analytics
 
 live Application
-https://app.powerbi.com/view?r=eyJrIjoiYjk3ZGZkMmQtMjZmYy00YmYyLThiMGEtNmYyODEwMzQ4ZTM5IiwidCI6IjQyZWRkNTUxLTA0M2EtNGEwMS04NGNiLTZkYWEzZjMxMTRhNyJ9
+https://app.powerbi.com/view?r=eyJrIjoiODFmNzc5MWEtZjg1Ny00NDdlLWE4MDQtMTA1YTMzMmMwMmE3IiwidCI6IjQyZWRkNTUxLTA0M2EtNGEwMS04NGNiLTZkYWEzZjMxMTRhNyJ9&pageName=9d476c44329ca9103127
 
 Python Application
 https://egypt-localization-radar.vercel.app
